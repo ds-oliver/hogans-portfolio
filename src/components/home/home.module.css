@@ -1,0 +1,445 @@
+/* Brand palette only. "Invert" swaps the same values end for end. */
+.page {
+  --bg: #0b141d;
+  --fg: #dce7f0;
+  --muted: #9fb4c7;
+  --accent: #6e9dc4;
+  --line: #2e3c4a;
+  --mark-1: #dce7f0;
+  --mark-2: #7fa8c9;
+  --mark-3: #4a7baa;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  min-height: 100vh;
+  padding: 0 clamp(20px, 5vw, 64px) 96px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.page[data-theme="light"] {
+  --bg: #dce7f0;
+  --fg: #0b141d;
+  --muted: #24384b;
+  --accent: #1c4468;
+  --line: #9fb4c7;
+}
+.page > * {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+.page :is(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.page section {
+  scroll-margin-top: 32px;
+}
+.page main > section + section {
+  margin-top: clamp(80px, 11vw, 136px);
+}
+.page h2 {
+  max-width: 20ch;
+  margin-bottom: 28px;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.page strong {
+  font-weight: 600;
+}
+
+/* Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+/* The mark's top layer is the light background color, so it sits on its tile. */
+.page[data-theme="light"] .mark { background: #1a2b3c; }
+.mark rect:nth-child(1) { fill: var(--mark-1); }
+.mark rect:nth-child(2) { fill: var(--mark-2); }
+.mark rect:nth-child(3) { fill: var(--mark-3); }
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 15px;
+}
+.nav a {
+  padding: 8px 10px;
+}
+.nav a:hover,
+.link:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Square key, used for every button */
+.key {
+  padding: 7px 12px;
+  border: 2px solid var(--fg);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.key:hover:not(:disabled),
+.key[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.key:disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Intro */
+.intro {
+  padding-top: clamp(40px, 8vw, 104px);
+}
+.intro h1 {
+  max-width: 18ch;
+  font-size: clamp(32px, 5.4vw, 60px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.intro p {
+  max-width: 62ch;
+  margin-top: 20px;
+}
+
+/* Work */
+.work {
+  max-width: 68ch;
+}
+.work h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.work details,
+.legendKey {
+  margin: 24px 0;
+}
+.page summary {
+  width: fit-content;
+  padding: 7px 12px;
+  border: 2px solid var(--fg);
+  font-size: 14px;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+.page summary::-webkit-details-marker {
+  display: none;
+}
+.page summary::after {
+  content: " +";
+}
+.page details[open] summary::after {
+  content: " \2212";
+}
+.page summary:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+.page summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Tools */
+.lead {
+  max-width: 62ch;
+  margin-bottom: 36px;
+}
+.toolGroup + .toolGroup {
+  margin-top: 56px;
+}
+.toolGroup h3 {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.toolGroup dl > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 10px 32px;
+  padding: 18px 0;
+  border-top: 2px solid var(--line);
+}
+.toolGroup dt {
+  padding-block: 6px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tools li {
+  padding: 6px 12px;
+  border: 2px solid var(--accent);
+  font-size: 15px;
+}
+.tools[data-solid="true"] li {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Label and text rows */
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4px 32px;
+  padding: 18px 0;
+  border-top: 2px solid var(--line);
+}
+.rows dt {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 96px);
+}
+.form {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.form label {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  font-size: 15px;
+}
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--muted);
+  background: transparent;
+  color: var(--fg);
+  font-size: 16px;
+}
+.form input:focus,
+.form textarea:focus {
+  border-color: var(--fg);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.person {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.person img {
+  width: 132px;
+  height: auto;
+}
+.direct {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.facts {
+  margin-top: 24px;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 12ch minmax(0, 1fr);
+  padding: 5px 0;
+}
+.facts dt {
+  color: var(--muted);
+}
+
+/* Project extras */
+.sub {
+  margin: 48px 0 16px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.example {
+  max-width: 68ch;
+  margin: 40px 0 32px;
+  padding: 24px;
+  border: 2px solid var(--fg);
+}
+.example h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.page .note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Running text */
+.prose {
+  max-width: 68ch;
+}
+.prose p + p {
+  margin-top: 16px;
+}
+
+/* Diagrams */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 32px;
+}
+.gallery li button {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.gallery li button:hover,
+.gallery li button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+.frame {
+  border: 2px solid var(--line);
+}
+.caption {
+  max-width: 62ch;
+  margin: 16px 0;
+}
+.legendKey .frame {
+  margin-top: 16px;
+}
+.dialog {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: var(--bg);
+  color: var(--fg);
+}
+.dialogBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+}
+/* On a phone the diagram keeps a readable width and pans. */
+.dialogBody {
+  height: calc(100dvh - 64px);
+  overflow: auto;
+}
+.dialogBody > div {
+  min-width: 900px;
+  max-width: calc((100dvh - 64px) * 16 / 9);
+  margin: 0 auto;
+}
+
+/* GitHub */
+.calendar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(7, auto);
+  gap: 3px;
+}
+.calendar span {
+  aspect-ratio: 1;
+}
+.calendar [data-level="0"] { box-shadow: inset 0 0 0 1px var(--line); }
+.calendar [data-level="1"] { background: color-mix(in srgb, var(--accent) 50%, var(--bg)); }
+.calendar [data-level="2"] { background: color-mix(in srgb, var(--accent) 75%, var(--bg)); }
+.calendar [data-level="3"] { background: var(--accent); }
+.calendar [data-level="4"] { background: var(--fg); }
+.repos {
+  margin-top: 36px;
+}
+.repos a {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2px 24px;
+  padding: 14px 10px;
+  border-top: 2px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.repos a:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.page .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 96px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .toolGroup dl > div,
+  .rows > div,
+  .contact,
+  .gallery,
+  .repos a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .person {
+    gap: 16px;
+  }
+  .person img {
+    width: 72px;
+  }
+  .direct {
+    font-size: 15px;
+  }
+  .calendar [data-older="true"] {
+    display: none;
+  }
+  .nav {
+    order: 1;
+    width: 100%;
+    margin-left: -10px;
+  }
+}
