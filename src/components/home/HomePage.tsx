@@ -8,7 +8,6 @@ import Activity from "./Activity";
 import ContactForm from "./ContactForm";
 import Diagrams from "./Diagrams";
 import Integration from "./Integration";
-import SourceTarget from "./SourceTarget";
 import StackBlocks from "./StackBlocks";
 import Work, { Facts, Rows } from "./Work";
 import styles from "./home.module.css";
@@ -66,25 +65,22 @@ export default function HomePage({ diagrams, legend }: { diagrams: Diagram[]; le
       </header>
 
       <main>
-        <section className={styles.hero}>
-          <SourceTarget />
-          <div className={styles.intro}>
-            <h1>
-              <span className="sr-only">Marlen Solutions, </span>
-              Data Engineering and Solutions Architecting
-            </h1>
-            <p>
-              Marlen Solutions is a one-person firm in Portland, Oregon. I build data
-              pipelines, map the source systems they pull from, and write the checks that
-              confirm the data loaded correctly. I work with public agencies and enterprise
-              teams on utilities and energy, insurance, and payroll systems.
-            </p>
-            <p>
-              <a className={styles.link} href="mailto:hogan@marlensolutions.com">
-                hogan@marlensolutions.com
-              </a>
-            </p>
-          </div>
+        <section className={styles.intro}>
+          <h1>
+            <span className="sr-only">Marlen Solutions, </span>
+            Data Engineering and Solutions Architecting
+          </h1>
+          <p>
+            Marlen Solutions is a one-person firm in Portland, Oregon. I build data
+            pipelines, map the source systems they pull from, and write the checks that
+            confirm the data loaded correctly. I work with public agencies and enterprise
+            teams on utilities and energy, insurance, and payroll systems.
+          </p>
+          <p>
+            <a className={styles.link} href="mailto:hogan@marlensolutions.com">
+              hogan@marlensolutions.com
+            </a>
+          </p>
         </section>
 
         <Work />

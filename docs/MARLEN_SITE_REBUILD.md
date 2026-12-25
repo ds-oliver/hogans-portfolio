@@ -160,8 +160,9 @@ Remove Poppins and Inter. Wordmark convention: "Marlen" in 600, "Solutions" in 4
 
 ## 4. Design
 
-One page made of square blocks, in `src/components/home/`. Styles are in `home.module.css`.
+One page, in `src/components/home/`. Styles are in `home.module.css`.
 
+- Square blocks only where they carry information: one per tool, and the GitHub calendar.
 - Square corners, 2px borders, `--color-deep` background. No gradients, shadows, or rounded cards.
 - Sora for reading, the monospace stack for technical details.
 - The Invert button swaps the palette: near-black on pale blue. The mark keeps its dark tile when inverted.
@@ -169,7 +170,7 @@ One page made of square blocks, in `src/components/home/`. Styles are in `home.m
 
 ## 5. Page structure
 
-1. **Source to target.** Scattered blocks on the left, the same blocks in order on the right. Removing one updates a sent and landed count and gives its target position. Target blocks start as outlines, so the picture reads even if the animation never runs. The header is about the work: no personal name or photo here. The photo sits in Contact.
+1. **Intro.** The descriptor as the headline, one paragraph, and the email address. No hero graphic, personal name, or photo. The photo sits in Contact.
 2. **Work.** Construction bid analytics for a public port authority. Do not name the client without its written approval. No client data, code, mappings, screenshots, or measured figures. Dollar amounts must be hypothetical and labeled as such.
 3. **Other areas.** What the same method can do for other kinds of data. Written as possibilities, not results.
 4. **AI-Assisted Integration Development.** The traced workflow, its first use, and its controls. Wording is Hogan's.

@@ -65,7 +65,7 @@ Audit/evidence files in this repo (capability inventories, BRDs, session handoff
 
 Single source of truth for page tokens is `docs/MARLEN_SITE_REBUILD.md`, section "Brand tokens." Do not invent colors, do not substitute fonts, do not add a second accent hue. The palette is four blues and a near-black. Typeface is Sora, weights 400 and 600 only, with the system monospace stack for technical details.
 
-The design is built from square blocks: the source-to-target header, one block per tool, the GitHub calendar. Square corners, 2px borders, `#0B141D` background, no gradients or shadows. The Invert button swaps the same palette end for end.
+The page opens with words, no hero graphic. Square blocks appear only where they carry information: one per tool, and the GitHub calendar. Square corners, 2px borders, `#0B141D` background, no gradients or shadows. The Invert button swaps the same palette end for end.
 
 The canonical logo suite lives in `brand/` (SVG masters, PNG exports, `favicon.ico`, Sora TTFs, and the usage sheet). Per `brand/Marlen_Solutions_Logo_Usage_Sheet.pdf`, there are two color ramps, not one:
 
