@@ -8,7 +8,12 @@ const GROUPS = [
       { name: "Platforms", tools: ["Databricks", "SQL Server and T-SQL", "Oracle", "Power BI"] },
       {
         name: "Pipelines",
-        tools: ["Python", "SQL", "Azure DevOps repos, pipelines, and backlogs"],
+        tools: [
+          "Python",
+          "SQL",
+          "Incremental and full-load patterns",
+          "Azure DevOps repos, pipelines, and backlogs",
+        ],
       },
       {
         name: "AI-assisted development",
@@ -55,7 +60,7 @@ const GROUPS = [
       { name: "Platforms", tools: ["Synapse", "Snowflake", "Postgres"] },
       {
         name: "Pipelines",
-        tools: ["Boomi", "Airflow", "Incremental and full-load patterns"],
+        tools: ["Boomi", "Airflow"],
       },
     ],
   },
