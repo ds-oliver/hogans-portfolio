@@ -169,7 +169,7 @@ One page made of square blocks, in `src/components/home/`. Styles are in `home.m
 
 ## 5. Page structure
 
-1. **Name.** HOGAN in a 5x7 dot matrix. Removing a block updates a sent and landed count and names the missing block. The h1 carries the real name for screen readers and crawlers. Blocks start as outlines, so the name is readable if the animation never runs.
+1. **Source to target.** Scattered blocks on the left, the same blocks in order on the right. Removing one updates a sent and landed count and gives its target position. Target blocks start as outlines, so the picture reads even if the animation never runs. The header is about the work: no personal name or photo here. The photo sits in Contact.
 2. **Work.** Construction bid analytics for a public port authority. Do not name the client without its written approval. No client data, code, mappings, screenshots, or measured figures. Dollar amounts must be hypothetical and labeled as such.
 3. **Other areas.** What the same method can do for other kinds of data. Written as possibilities, not results.
 4. **AI-Assisted Integration Development.** The traced workflow, its first use, and its controls. Wording is Hogan's.

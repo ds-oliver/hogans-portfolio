@@ -5,10 +5,10 @@ import Link from "next/link";
 import type { Diagram } from "@/lib/diagrams";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/links";
 import Activity from "./Activity";
-import BlockName from "./BlockName";
 import ContactForm from "./ContactForm";
 import Diagrams from "./Diagrams";
 import Integration from "./Integration";
+import SourceTarget from "./SourceTarget";
 import StackBlocks from "./StackBlocks";
 import Work, { Facts, Rows } from "./Work";
 import styles from "./home.module.css";
@@ -67,25 +67,23 @@ export default function HomePage({ diagrams, legend }: { diagrams: Diagram[]; le
 
       <main>
         <section className={styles.hero}>
-          <h1 className="sr-only">Hogan Marhoefer, Marlen Solutions</h1>
-          <BlockName />
+          <SourceTarget />
           <div className={styles.intro}>
-            <div>
-              <p className={styles.headline}>Data Engineering and Solutions Architecting</p>
-              <p>
-                I run Marlen Solutions, a one-person firm in Portland, Oregon. I build data
-                pipelines, map the source systems they pull from, and write the checks that
-                confirm the data loaded correctly. I work with public agencies and enterprise
-                teams on utilities and energy, insurance, and payroll systems.
-              </p>
-              <p>
-                <a className={styles.link} href="mailto:hogan@marlensolutions.com">
-                  hogan@marlensolutions.com
-                </a>
-              </p>
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/hogan.jpg" alt="Hogan Marhoefer" width="960" height="1200" />
+            <h1>
+              <span className="sr-only">Marlen Solutions, </span>
+              Data Engineering and Solutions Architecting
+            </h1>
+            <p>
+              Marlen Solutions is a one-person firm in Portland, Oregon. I build data
+              pipelines, map the source systems they pull from, and write the checks that
+              confirm the data loaded correctly. I work with public agencies and enterprise
+              teams on utilities and energy, insurance, and payroll systems.
+            </p>
+            <p>
+              <a className={styles.link} href="mailto:hogan@marlensolutions.com">
+                hogan@marlensolutions.com
+              </a>
+            </p>
           </div>
         </section>
 
@@ -127,28 +125,32 @@ export default function HomePage({ diagrams, legend }: { diagrams: Diagram[]; le
           <div className={styles.contact}>
             <ContactForm />
             <div>
-              <ul className={styles.direct}>
-                <li>
-                  <a className={styles.link} href="mailto:hogan@marlensolutions.com">
-                    hogan@marlensolutions.com
-                  </a>
-                </li>
-                <li>
-                  <a className={styles.link} href="tel:+15032675947">
-                    503-267-5947
-                  </a>
-                </li>
-                <li>
-                  <a className={styles.link} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a className={styles.link} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                </li>
-              </ul>
+              <div className={styles.person}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/hogan.jpg" alt="Hogan Marhoefer" width="960" height="1200" loading="lazy" />
+                <ul className={styles.direct}>
+                  <li>
+                    <a className={styles.link} href="mailto:hogan@marlensolutions.com">
+                      hogan@marlensolutions.com
+                    </a>
+                  </li>
+                  <li>
+                    <a className={styles.link} href="tel:+15032675947">
+                      503-267-5947
+                    </a>
+                  </li>
+                  <li>
+                    <a className={styles.link} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                      LinkedIn
+                    </a>
+                  </li>
+                  <li>
+                    <a className={styles.link} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                      GitHub
+                    </a>
+                  </li>
+                </ul>
+              </div>
               <Facts items={FIRM} />
             </div>
           </div>
