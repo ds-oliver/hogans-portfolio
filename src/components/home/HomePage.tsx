@@ -8,7 +8,7 @@ import Activity from "./Activity";
 import ContactForm from "./ContactForm";
 import Diagrams from "./Diagrams";
 import Integration from "./Integration";
-import StackBlocks from "./StackBlocks";
+import Tools from "./Tools";
 import Work, { Facts, Rows } from "./Work";
 import styles from "./home.module.css";
 
@@ -94,13 +94,7 @@ export default function HomePage({ diagrams, legend }: { diagrams: Diagram[]; le
 
         <section id="tools">
           <h2>Tools</h2>
-          <p className={styles.lead}>
-            One block per tool. <span className={styles.solid} aria-hidden="true" /> Solid means
-            I have built and supported it in production.{" "}
-            <span className={styles.outline} aria-hidden="true" /> Outlined means working
-            knowledge.
-          </p>
-          <StackBlocks />
+          <Tools />
         </section>
 
         <section id="diagrams">

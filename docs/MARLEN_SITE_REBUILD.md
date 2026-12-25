@@ -162,7 +162,7 @@ Remove Poppins and Inter. Wordmark convention: "Marlen" in 600, "Solutions" in 4
 
 One page, in `src/components/home/`. Styles are in `home.module.css`.
 
-- Square blocks only where they carry information: one per tool, and the GitHub calendar.
+- Blocks only where they carry information: tool names, and the GitHub calendar.
 - Square corners, 2px borders, `--color-deep` background. No gradients, shadows, or rounded cards.
 - Sora for reading, the monospace stack for technical details.
 - The Invert button swaps the palette: near-black on pale blue. The mark keeps its dark tile when inverted.
@@ -175,7 +175,7 @@ One page, in `src/components/home/`. Styles are in `home.module.css`.
 3. **Other areas.** What the same method can do for other kinds of data. Written as possibilities, not results.
 4. **AI-Assisted Integration Development.** The traced workflow, its first use, and its controls. Wording is Hogan's.
 5. **Services.**
-6. **Tools.** One block per tool. Solid is production use, outlined is working knowledge. Never a score.
+6. **Tools.** Two labeled groups, "Built and supported in production" and "Working knowledge", each listed by area. Every tool name sits inside its own block, so there is no legend. Never a score.
 7. **Diagrams.** From `src/content/diagrams/`, filtered by practice area.
 8. **GitHub.** The build-time snapshot, then live data from `functions/api/github.ts`.
 9. **Contact.** Form, direct details, and firm facts: registry number, coverage, invoicing.
