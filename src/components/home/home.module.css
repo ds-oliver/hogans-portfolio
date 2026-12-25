@@ -373,6 +373,14 @@
   font-size: 15px;
 }
 
+/* Running text */
+.prose {
+  max-width: 68ch;
+}
+.prose p + p {
+  margin-top: 16px;
+}
+
 /* Diagrams */
 .filters {
   display: flex;

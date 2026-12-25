@@ -8,6 +8,7 @@ import Activity from "./Activity";
 import BlockName from "./BlockName";
 import ContactForm from "./ContactForm";
 import Diagrams from "./Diagrams";
+import Integration from "./Integration";
 import StackBlocks from "./StackBlocks";
 import Work, { Facts, Rows } from "./Work";
 import styles from "./home.module.css";
@@ -89,6 +90,8 @@ export default function HomePage({ diagrams, legend }: { diagrams: Diagram[]; le
         </section>
 
         <Work />
+
+        <Integration />
 
         <section id="services">
           <h2>Services</h2>

@@ -172,12 +172,13 @@ One page made of square blocks, in `src/components/home/`. Styles are in `home.m
 1. **Name.** HOGAN in a 5x7 dot matrix. Removing a block updates a sent and landed count and names the missing block. The h1 carries the real name for screen readers and crawlers. Blocks start as outlines, so the name is readable if the animation never runs.
 2. **Work.** Construction bid analytics for a public port authority. Do not name the client without its written approval. No client data, code, mappings, screenshots, or measured figures. Dollar amounts must be hypothetical and labeled as such.
 3. **Other areas.** What the same method can do for other kinds of data. Written as possibilities, not results.
-4. **Services.**
-5. **Tools.** One block per tool. Solid is production use, outlined is working knowledge. Never a score.
-6. **Diagrams.** From `src/content/diagrams/`, filtered by practice area.
-7. **GitHub.** The build-time snapshot, then live data from `functions/api/github.ts`.
-8. **Contact.** Form, direct details, and firm facts: registry number, coverage, invoicing.
-9. **Footer.** The standard line and a privacy link.
+4. **AI-Assisted Integration Development.** The traced workflow, its first use, and its controls. Wording is Hogan's.
+5. **Services.**
+6. **Tools.** One block per tool. Solid is production use, outlined is working knowledge. Never a score.
+7. **Diagrams.** From `src/content/diagrams/`, filtered by practice area.
+8. **GitHub.** The build-time snapshot, then live data from `functions/api/github.ts`.
+9. **Contact.** Form, direct details, and firm facts: registry number, coverage, invoicing.
+10. **Footer.** The standard line and a privacy link.
 
 **No rate figure. Anywhere.**
 
