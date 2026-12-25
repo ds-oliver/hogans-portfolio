@@ -1,83 +1,11 @@
 {
   "login": "ds-oliver",
   "profileUrl": "https://github.com/ds-oliver",
-  "fetchedAt": "2026-10-30T00:37:19.681Z",
-  "contributionsLastYear": 130,
-  "publicRepos": 10,
-  "calendarStart": "2025-10-26",
+  "fetchedAt": "2026-12-25T22:23:46.824Z",
+  "contributionsLastYear": 84,
+  "publicRepos": 9,
+  "calendarStart": "2025-12-21",
   "weeks": [
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     [
       0,
       0,
@@ -144,11 +72,11 @@
     [
       0,
       0,
-      2,
       0,
       0,
       0,
-      1
+      0,
+      0
     ],
     [
       0,
@@ -197,7 +125,7 @@
     ],
     [
       0,
-      4,
+      0,
       0,
       0,
       0,
@@ -450,10 +378,55 @@
     [
       0,
       2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
       3,
-      49,
+      6,
+      0
+    ],
+    [
+      3,
+      1,
       0,
-      5,
+      0,
+      0,
+      0,
       0
     ],
     [
@@ -476,36 +449,64 @@
     ],
     [
       0,
-      2,
       0,
       0,
-      4
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
     ]
   ],
   "languages": [
     {
-      "name": "Python",
-      "share": 0.6687927462947899
+      "name": "TypeScript",
+      "share": 0.5105655413025805
     },
     {
-      "name": "TypeScript",
-      "share": 0.2794778237631645
+      "name": "Python",
+      "share": 0.41563442742296386
     },
     {
       "name": "JavaScript",
-      "share": 0.030867003823042367
+      "share": 0.04499001425297515
     },
     {
       "name": "Go",
-      "share": 0.013891754835755334
+      "share": 0.01918385191604308
     },
     {
       "name": "R",
-      "share": 0.005747126436781609
+      "share": 0.007936507936507936
     },
     {
       "name": "Other",
-      "share": 0.0012235448464662426
+      "share": 0.0016896571689295732
     }
   ],
   "repos": [
@@ -551,17 +552,17 @@
       "description": null,
       "language": "TypeScript",
       "isFork": false,
-      "commits": 54,
-      "pushedAt": "2026-10-30T00:30:48Z"
+      "commits": 70,
+      "pushedAt": "2026-12-25T22:19:29Z"
     },
     {
-      "name": "PDX-Bid-Tabs",
-      "url": "https://github.com/ds-oliver/PDX-Bid-Tabs",
+      "name": "afcon",
+      "url": "https://github.com/ds-oliver/afcon",
       "description": null,
       "language": "Python",
-      "isFork": false,
-      "commits": 64,
-      "pushedAt": "2026-10-26T22:48:04Z"
+      "isFork": true,
+      "commits": 1,
+      "pushedAt": "2025-12-26T02:28:27Z"
     }
   ]
 }

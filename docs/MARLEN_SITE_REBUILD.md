@@ -2,7 +2,7 @@
 
 Converting `hogans-portfolio` from a personal portfolio into the firm site for Marlen Solutions LLC. Rewire in place. Do not fork, do not start a new repo.
 
-Audience is public agency procurement staff and enterprise data leads. The Port of Portland is the anchor client and is now nameable.
+Audience is public agency procurement staff and enterprise data leads. The anchor client is a public port authority. Do not name it without its written approval.
 
 ---
 
@@ -231,7 +231,7 @@ If the radar chart survives, its four axes are these domains, and the values mus
 
 ### 5.5 Work
 
-One entry: the Port of Portland bid tab pipeline. The Port is nameable now that the contract is executed.
+One entry: construction bid analytics for a public port authority. Do not name the client without its written approval. No client data, code, mappings, screenshots, or measured figures. Dollar amounts must be hypothetical and labeled as such.
 
 Structure: client, engagement type, problem, what was built, outcome. No stakeholder names. No screenshots of Port data. No schema detail, table names, or column names. The contract being public record does not make the data public.
 
@@ -379,7 +379,7 @@ Work in this order. Each step should build clean before the next starts.
 Do not invent content for these. Build the structure with a marked `TODO` and stop.
 
 1. **Headshot.** `public/hogan.jpg`.
-2. **Bid tab description.** Scope, what was built, outcome. Port named as client, no stakeholder names.
+2. **Bid tab description.** Scope, what was built, outcome. Client described as a public port authority, no stakeholder names.
 3. **Confirmation** that nothing in the bid tab description touches data the Port would consider non-public.
 4. **GitHub link decision.** `ds-oliver` is a personal handle; the public repos are soccer analytics and a fantasy sports API wrapper. Default is to omit it from the firm site.
 5. **Capability domain list** in section 5.4, confirmed against what he will actually stand behind in a scoping call.

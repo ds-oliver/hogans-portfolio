@@ -1,3 +1,28 @@
+// No client name, client data or measured figures without written approval.
+// Dollar amounts are hypothetical and labeled as such.
+const supports = [
+  {
+    title: "Estimating and forecasting",
+    description:
+      "Engineers price new work from actual awarded prices and the range contractors bid. The same history is a base for cost forecasting and predictive models.",
+  },
+  {
+    title: "Award review",
+    description:
+      "The agency can see how often awards differ from the low bid, trace the reasons, and fix the ones that are process problems with clearer bid forms, pre-bid checklists, or earlier review.",
+  },
+  {
+    title: "Leadership reporting",
+    description:
+      "One consistent dataset gives executives a way to track how the bid process performs across projects and over time.",
+  },
+  {
+    title: "Early warning",
+    description:
+      "Unit prices far outside the competitive range stand out before they become change order costs.",
+  },
+];
+
 export default function Work() {
   return (
     <section id="work" className="py-24 px-6">
@@ -7,41 +32,47 @@ export default function Work() {
         </h2>
         <div className="rounded-lg border border-surface-line bg-surface-raised p-8">
           <p className="text-xs uppercase tracking-wider text-layer-2 mb-2">
-            Port of Portland
+            Public port authority
           </p>
           <h3 className="text-xl font-semibold text-ink mb-6">
-            Bid tab analysis pipeline
+            Construction bid analytics
           </h3>
           <div className="space-y-5 text-ink-muted leading-relaxed">
             <p>
-              The Port had years of bid tab data and no way to use it. Historical
-              pricing was fragmented across separate files. There was no way to
-              compare line items across projects or see how costs moved over time.
+              The agency had years of construction bid results in project-by-project
+              spreadsheets, each laid out differently. I built an automated pipeline
+              that reads each one, standardizes the items, units, and contractor names
+              against the agency&apos;s spec catalog, and loads one clean dataset.
             </p>
             <p>
-              The workbooks were built for bid openings, not for analysis. Bidder
-              and pricing information varied in structure from source to source,
-              naming conventions were inconsistent, and the same pay item appeared
-              under many different descriptions. Most of the work was reshaping and
-              normalizing that into something a reporting layer could sit on.
+              Engineers use a Power BI report to search past awarded prices, compare
+              contractors, and see where an award differed from the lowest bid. Agency
+              staff add new bids and update mappings without code.
             </p>
-            <p>
-              I built a layered pipeline in Databricks, raw through reporting, with
-              a crosswalk in the middle that maps normalized descriptions to Port
-              cost codes. The mappings live in reference files rather than in the
-              code, so Port staff change how an item maps by editing a file, not by
-              asking for a developer. Power BI reads the output on a schedule.
+          </div>
+
+          <dl className="mt-8 space-y-5">
+            {supports.map((item) => (
+              <div key={item.title}>
+                <dt className="font-semibold text-ink">{item.title}</dt>
+                <dd className="mt-1 text-ink-muted leading-relaxed">{item.description}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-8 border-t border-surface-line pt-6">
+            <h4 className="font-semibold text-ink">
+              Potential cost impact: a hypothetical example
+            </h4>
+            <p className="mt-2 text-ink-muted leading-relaxed">
+              Take a $15M project with a 5% gap between the lowest and second-lowest
+              bids. Losing a qualified low bid to a fixable issue, such as a form error
+              or a missing document, would mean paying about $750K more for the same
+              work. A few of those across a multi-year capital program would add up to
+              millions.
             </p>
-            <p>
-              It runs as one scheduled job in about five minutes and reports what
-              it found each run, including anything that came through unmapped. The
-              loader halts on a bad reference file edit rather than letting it
-              through, so failures are visible instead of silent.
-            </p>
-            <p>
-              Adding a new bid tab is now: drop the file in the source folder, run
-              the job, check the report. On lookups, the Port&apos;s own estimate is
-              over an hour saved per bid.
+            <p className="mt-2 text-sm text-ink-muted">
+              These figures are illustrative. They are not results from the agency.
             </p>
           </div>
         </div>
