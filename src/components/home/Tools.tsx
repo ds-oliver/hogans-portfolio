@@ -2,11 +2,33 @@ import styles from "./home.module.css";
 
 const GROUPS = [
   {
-    name: "Built and supported in production",
+    name: "Production and applied experience",
     solid: true,
     domains: [
       { name: "Platforms", tools: ["Databricks", "SQL Server and T-SQL", "Oracle", "Power BI"] },
-      { name: "Pipelines", tools: ["Python", "SQL"] },
+      {
+        name: "Pipelines",
+        tools: ["Python", "SQL", "Azure DevOps repos, pipelines, and backlogs"],
+      },
+      {
+        name: "AI-assisted development",
+        tools: [
+          "Claude Code",
+          "Requirements and mappings traced to source",
+          "Analyst and QA validation of AI output",
+        ],
+      },
+      {
+        name: "Microsoft administration",
+        tools: [
+          "Dynamics 365",
+          "Lifecycle Services (LCS)",
+          "D365 version updates and smoke testing",
+          "Power Platform admin center",
+          "Dataverse usage reporting",
+          "Enterprise Agreement negotiation",
+        ],
+      },
       {
         name: "Formats and mapping",
         tools: [
@@ -33,7 +55,7 @@ const GROUPS = [
       { name: "Platforms", tools: ["Synapse", "Snowflake", "Postgres"] },
       {
         name: "Pipelines",
-        tools: ["Boomi", "Azure DevOps", "Airflow", "Incremental and full-load patterns"],
+        tools: ["Boomi", "Airflow", "Incremental and full-load patterns"],
       },
     ],
   },
