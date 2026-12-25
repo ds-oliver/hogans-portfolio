@@ -2,15 +2,12 @@
 
 import { useEffect, useState } from "react";
 import snapshot from "@/data/github.json";
-import styles from "./retro.module.css";
+import styles from "./home.module.css";
 
 type Snapshot = typeof snapshot;
 
 const DAY = 86_400_000;
 const PHONE_WEEKS = 26;
-
-// Repo names to keep off this page.
-const HIDDEN_REPOS = new Set(["PDX-Bid-Tabs"]);
 
 const formatDate = (time: string | number, options: Intl.DateTimeFormatOptions) =>
   new Date(time).toLocaleDateString("en-US", { timeZone: "UTC", ...options });
@@ -83,20 +80,18 @@ export default function Activity() {
       </p>
       <Calendar data={data} />
       <ul className={styles.repos}>
-        {data.repos
-          .filter((repo) => !HIDDEN_REPOS.has(repo.name))
-          .map((repo) => (
-            <li key={repo.name}>
-              <a href={repo.url} target="_blank" rel="noopener noreferrer">
-                <strong>{repo.name}</strong>
-                <span>{repo.description}</span>
-                <span>
-                  {repo.language}
-                  {repo.isFork && ", fork"}
-                </span>
-              </a>
-            </li>
-          ))}
+        {data.repos.map((repo) => (
+          <li key={repo.name}>
+            <a href={repo.url} target="_blank" rel="noopener noreferrer">
+              <strong>{repo.name}</strong>
+              <span>{repo.description}</span>
+              <span>
+                {repo.language}
+                {repo.isFork && ", fork"}
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
       <p className={styles.note}>
         From the GitHub API, updated{" "}

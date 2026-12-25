@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./retro.module.css";
+import styles from "./home.module.css";
 
 // Same tools and tiers as the Technology Stack section on the main site.
 const DOMAINS = [

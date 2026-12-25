@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import styles from "./retro.module.css";
+import styles from "./home.module.css";
 
 // 5x7 dot-matrix glyphs, the character cell used by matrix printers.
 const GLYPHS: Record<string, string[]> = {

@@ -1,12 +1,21 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Script from "next/script";
-import styles from "./retro.module.css";
+import styles from "./home.module.css";
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (element: HTMLElement, options: { sitekey: string; theme: string }) => void;
+      reset: () => void;
+    };
+  }
+}
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 const FIELDS = [
   { name: "name", label: "Name", type: "text", required: true, maxLength: 200 },
@@ -14,10 +23,11 @@ const FIELDS = [
   { name: "organization", label: "Organization (optional)", type: "text", required: false, maxLength: 200 },
 ];
 
-// Posts to the same endpoint as the main site's form.
+// Posts to functions/api/contact.ts.
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const captcha = useRef<HTMLDivElement>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -55,7 +65,17 @@ export default function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
+      {/* Rendered explicitly: onReady also runs when this page is reopened by a
+          client-side link, where Turnstile's automatic rendering would not. */}
+      <Script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        strategy="afterInteractive"
+        onReady={() => {
+          if (captcha.current && !captcha.current.hasChildNodes()) {
+            window.turnstile?.render(captcha.current, { sitekey: SITE_KEY, theme: "dark" });
+          }
+        }}
+      />
       {FIELDS.map((field) => (
         <label key={field.name}>
           {field.label}
@@ -72,7 +92,7 @@ export default function ContactForm() {
         Message
         <textarea name="message" required rows={6} maxLength={5000} />
       </label>
-      <div className="cf-turnstile" data-sitekey={SITE_KEY} data-theme="dark" />
+      <div ref={captcha} />
       <button type="submit" className={styles.key} disabled={status === "sending"}>
         {status === "sending" ? "Sending" : "Send message"}
       </button>

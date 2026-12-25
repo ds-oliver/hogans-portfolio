@@ -77,12 +77,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`${sora.variable} scroll-smooth`}>
       <head>
         <meta name="darkreader-lock" />
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="dark" />
       </head>
-      <body className={`${sora.variable} antialiased`}>
+      <body className="antialiased">
         {children}
       </body>
     </html>

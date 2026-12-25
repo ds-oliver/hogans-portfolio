@@ -3,14 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Diagram } from "@/lib/diagrams";
-import { GITHUB_URL, LINKEDIN_URL } from "@/components/ui/SocialLinks";
+import { GITHUB_URL, LINKEDIN_URL } from "@/lib/links";
 import Activity from "./Activity";
 import BlockName from "./BlockName";
 import ContactForm from "./ContactForm";
 import Diagrams from "./Diagrams";
 import StackBlocks from "./StackBlocks";
 import Work, { Facts, Rows } from "./Work";
-import styles from "./retro.module.css";
+import styles from "./home.module.css";
 
 const SERVICES = [
   ["Pipeline builds", "Scheduled, monitored, and documented well enough that someone else can maintain them."],
@@ -20,6 +20,7 @@ const SERVICES = [
 ];
 
 const FIRM = [
+  ["Principal", "Hogan Marhoefer, M.S. Applied Data Science for Business"],
   ["Entity", "Marlen Solutions LLC, single-member Oregon LLC"],
   ["Registry", "Oregon Registry No. 258911594"],
   ["Liability", "$1M per occurrence, $2M aggregate"],
@@ -40,13 +41,13 @@ function Mark() {
   );
 }
 
-export default function Retro({ diagrams, legend }: { diagrams: Diagram[]; legend: string }) {
+export default function HomePage({ diagrams, legend }: { diagrams: Diagram[]; legend: string }) {
   const [light, setLight] = useState(false);
 
   return (
     <div className={styles.page} data-theme={light ? "light" : "dark"}>
       <header className={styles.header}>
-        <Link href="/retro" className={styles.brand}>
+        <Link href="/" className={styles.brand}>
           <Mark />
           <span>
             <strong>Marlen</strong> Solutions

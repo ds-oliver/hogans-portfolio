@@ -1,20 +1,20 @@
 # CLAUDE.md
 
-Repo conventions for `hogans-portfolio`, being rebuilt as the Marlen Solutions LLC firm site.
+Repo conventions for `hogans-portfolio`, the Marlen Solutions LLC firm site.
 
 ## What this repo is
 
-Next.js 15 static export (`output: 'export'`), React 19, Tailwind v4, Framer Motion. Currently a personal portfolio. Being converted in place to the marketing site for Marlen Solutions LLC, a one-person data engineering and solutions architecture consultancy in Portland, Oregon.
+Next.js 15 static export (`output: 'export'`), React 19, Tailwind v4, CSS modules. The marketing site for Marlen Solutions LLC, a one-person data engineering and solutions architecture consultancy in Portland, Oregon.
 
 Full build spec: `docs/MARLEN_SITE_REBUILD.md`. Read it before making changes.
 
 ## Working rules
 
 - Branch off `main`. Never commit directly to `main`. Open a PR.
-- Run `npm run build` before every commit. The Tailwind config is currently broken (see spec); the build is the only way to catch class-resolution failures.
+- Run `npm run build` before every commit.
 - Complete files over partial edits when a file is being substantially rewritten. Small surgical edits are fine for small changes.
 - Delete dead code rather than commenting it out.
-- No new dependencies without saying why. The current tree already carries `three`, `@react-three/fiber`, and `@react-three/drei` for nothing; those come out.
+- No new dependencies without saying why.
 
 ## Branch hygiene
 
@@ -50,6 +50,8 @@ These are not style preferences. They are correctness constraints for a site tha
 - **No self-rated skill scores on tools.** "Kubernetes 5/10" invites a buyer to discount you. Capability and lifecycle coverage only.
 - **No rate figures anywhere on the site.**
 - **No em dashes in any copy.** Use commas, periods, or a restructured sentence.
+- **No pitch one-liners.** Headings are plain labels (Work, Tools, Contact). Describe projects so a general reader can follow, with technical specifics further down.
+- **Client work stays general.** Do not name a client without its written approval. No client data, code, mappings, screenshots, or measured figures. Dollar amounts must be hypothetical and labeled as such.
 - Plain verbs in body copy. "Built," "reviewed," "found," "checked." Not "leveraged," "spearheaded," "dove into."
 - Banned words in copy: leverage (verb), robust, seamless, streamline, unlock, empower, holistic, deep dive.
 
@@ -61,7 +63,9 @@ Audit/evidence files in this repo (capability inventories, BRDs, session handoff
 
 ## Brand
 
-Single source of truth for page tokens is `docs/MARLEN_SITE_REBUILD.md`, section "Brand tokens." Do not invent colors, do not substitute fonts, do not add a second accent hue. The palette is four blues and a near-black. Typeface is Sora, weights 400 and 600 only.
+Single source of truth for page tokens is `docs/MARLEN_SITE_REBUILD.md`, section "Brand tokens." Do not invent colors, do not substitute fonts, do not add a second accent hue. The palette is four blues and a near-black. Typeface is Sora, weights 400 and 600 only, with the system monospace stack for technical details.
+
+The design is built from square blocks: the dot-matrix name, one block per tool, the GitHub calendar. Square corners, 2px borders, `#0B141D` background, no gradients or shadows. The Invert button swaps the same palette end for end.
 
 The canonical logo suite lives in `brand/` (SVG masters, PNG exports, `favicon.ico`, Sora TTFs, and the usage sheet). Per `brand/Marlen_Solutions_Logo_Usage_Sheet.pdf`, there are two color ramps, not one:
 

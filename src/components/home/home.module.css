@@ -28,10 +28,6 @@
   max-width: 1040px;
   margin-inline: auto;
 }
-/* globals.css sets a font on every div, span and p; let ours inherit. */
-.page :is(div, span, p, a) {
-  font-family: inherit;
-}
 .page :is(a, button):focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Diagram, Practice } from "@/lib/diagrams";
-import styles from "./retro.module.css";
+import styles from "./home.module.css";
 
 const PRACTICES: [Practice, string][] = [
   ["data-engineering", "Data engineering"],

@@ -1,4 +1,4 @@
-import styles from "./retro.module.css";
+import styles from "./home.module.css";
 
 // Client work product stays unpublished: no client name, data, code, mappings,
 // screenshots or measured figures. Dollar amounts are hypothetical and say so.
