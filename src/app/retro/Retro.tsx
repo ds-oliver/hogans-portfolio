@@ -9,9 +9,17 @@ import styles from "./retro.module.css";
 
 const SERVICES = [
   ["Pipeline builds", "Scheduled, monitored, and documented well enough that someone else can maintain them."],
-  ["Mapping and data modeling", "Field-level specs and dimensional models. The spec is a deliverable."],
+  ["Mapping and data modeling", "Field-level mapping documents and dimensional models."],
   ["Validation and reconciliation", "Row counts, value-level comparisons, and exception reports."],
   ["Requirements translation", "I sit with the people who own the process, then write something an engineer can build from."],
+];
+
+const PROJECT = [
+  ["Source", "Bid tabulation workbooks: the line-item prices contractors submit for a project. Layout and naming varied from file to file."],
+  ["Platform", "Databricks, in layers from raw files through reporting tables. Power BI reads the output on a schedule."],
+  ["Matching", "Descriptions map to cost codes through reference files that Port staff edit themselves. The load stops if an edit is invalid."],
+  ["Run time", "One scheduled job, about five minutes."],
+  ["Time saved", "Over an hour per bid on lookups, by the Port's own estimate."],
 ];
 
 const DETAILS = [
@@ -48,7 +56,7 @@ export default function Retro() {
         </Link>
         <nav aria-label="Main" className={styles.nav}>
           <a href="#work">Work</a>
-          <a href="#stack">Stack</a>
+          <a href="#stack">Tools</a>
           <a href="#contact">Contact</a>
           <button type="button" className={styles.key} aria-pressed={light} onClick={() => setLight(!light)}>
             Invert
@@ -63,12 +71,13 @@ export default function Retro() {
           <div className={styles.intro}>
             <div>
               <p className={styles.headline}>
-                I build data pipelines, then prove the numbers landed right.
+                Data Engineering and Solutions Architecting
               </p>
               <p>
-                I run Marlen Solutions, a one-person data engineering and solutions
-                architecture firm in Portland, Oregon. I work with public agencies and
-                enterprise teams on utilities and energy, insurance, and payroll systems.
+                I run Marlen Solutions, a one-person firm in Portland, Oregon. I build data
+                pipelines, map the source systems they pull from, and write the checks that
+                confirm the data loaded correctly. I work with public agencies and enterprise
+                teams on utilities and energy, insurance, and payroll systems.
               </p>
               <p>
                 <a className={styles.link} href="mailto:hogan@marlensolutions.com">
@@ -82,35 +91,32 @@ export default function Retro() {
         </section>
 
         <section id="work">
-          <h2>Years of bid tabs, one pipeline</h2>
+          <h2>Work</h2>
           <div className={styles.work}>
-            <div>
-              <p>
-                The Port of Portland had years of bid tab data spread across separate
-                workbooks, with the same pay item written many different ways. There was no
-                way to compare line items across projects.
-              </p>
-              <p>
-                I built a layered Databricks pipeline that maps those descriptions to Port
-                cost codes and feeds Power BI. Port staff change a mapping by editing a
-                file. If an edit is bad, the load halts and says so.
-              </p>
-            </div>
-            <dl className={styles.results}>
-              <div>
-                <dt>Scheduled run</dt>
-                <dd>about 5 minutes</dd>
-              </div>
-              <div>
-                <dt>Saved on lookups, by the Port&apos;s estimate</dt>
-                <dd>over 1 hour per bid</dd>
-              </div>
-            </dl>
+            <h3>Historical pricing data, Port of Portland</h3>
+            <p>
+              The Port had years of pricing records in separate spreadsheets, with the same
+              item described in different ways. I built a pipeline that standardizes those
+              records, matches each item to the Port&apos;s cost codes, and feeds a Power BI
+              report. It runs on a schedule and lists anything it could not match.
+            </p>
+            <details>
+              <summary>Project details</summary>
+              <dl className={styles.facts}>
+                {PROJECT.map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+            <p>I can go through the design and the results in more depth in a meeting.</p>
           </div>
         </section>
 
         <section id="stack">
-          <h2>What I work with</h2>
+          <h2>Tools</h2>
           <p className={styles.legend}>
             One block per tool. <span className={styles.solid} aria-hidden="true" /> Solid means
             I have built and supported it in production.{" "}
@@ -121,7 +127,7 @@ export default function Retro() {
         </section>
 
         <section id="services">
-          <h2>What you can hire me for</h2>
+          <h2>Services</h2>
           <dl className={styles.services}>
             {SERVICES.map(([name, text]) => (
               <div key={name}>
@@ -144,7 +150,7 @@ export default function Retro() {
         </section>
 
         <section id="contact">
-          <h2>Tell me what the data should say</h2>
+          <h2>Contact</h2>
           <p className={styles.contact}>
             <a className={styles.link} href="mailto:hogan@marlensolutions.com">
               hogan@marlensolutions.com
@@ -156,7 +162,7 @@ export default function Retro() {
               LinkedIn
             </a>
           </p>
-          <dl className={styles.details}>
+          <dl className={styles.facts}>
             {DETAILS.map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>

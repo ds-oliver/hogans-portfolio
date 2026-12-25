@@ -193,24 +193,42 @@
 
 /* Work */
 .work {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: clamp(32px, 7vw, 96px);
+  max-width: 68ch;
 }
-.work p + p {
-  margin-top: 16px;
-}
-.results > div + div {
-  margin-top: 24px;
-}
-.results dt {
-  color: var(--muted);
-  font-size: 15px;
-}
-.results dd {
-  font-size: 26px;
+.work h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.3;
+}
+.work details {
+  margin: 24px 0;
+}
+.work summary {
+  width: fit-content;
+  padding: 7px 12px;
+  border: 2px solid var(--fg);
+  font-size: 14px;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+.work summary::-webkit-details-marker {
+  display: none;
+}
+.work summary::after {
+  content: " +";
+}
+.work details[open] summary::after {
+  content: " \2212";
+}
+.work summary:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+.work summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* Stack */
@@ -314,23 +332,22 @@
   gap: 12px 32px;
   font-size: clamp(18px, 2.2vw, 22px);
 }
-.details {
-  margin-top: 48px;
+.facts {
+  margin-top: 24px;
   font-family: var(--mono);
   font-size: 14px;
 }
-.details > div {
+.facts > div {
   display: grid;
   grid-template-columns: 12ch minmax(0, 1fr);
-  padding: 3px 0;
+  padding: 5px 0;
 }
-.details dt {
+.facts dt {
   color: var(--muted);
 }
 
 @media (max-width: 760px) {
   .intro,
-  .work,
   .stack,
   .doors,
   .services > div {

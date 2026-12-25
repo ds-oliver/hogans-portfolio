@@ -84,7 +84,7 @@ export default function BlockName() {
               <strong>
                 {BLOCKS.length} sent, {landed} landed.
               </strong>{" "}
-              Knock one out.
+              Remove a block to test the count.
             </>
           )}
         </p>
