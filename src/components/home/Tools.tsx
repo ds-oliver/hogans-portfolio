@@ -49,7 +49,24 @@ const GROUPS = [
       },
       {
         name: "Validation",
-        tools: ["Reconciliation queries", "Row and aggregate checks", "Exception reporting"],
+        tools: [
+          "Reconciliation queries",
+          "Row and aggregate checks",
+          "Exception reporting",
+          "Cross-system reconciliation",
+          "Incident root-cause tracing",
+        ],
+      },
+      {
+        name: "Requirements and delivery",
+        tools: [
+          "Requirements through sign-off",
+          "Requirements traceability",
+          "Effort estimation",
+          "Vendor scope negotiation",
+          "Change-advisory packages",
+          "Technical runbooks",
+        ],
       },
     ],
   },
